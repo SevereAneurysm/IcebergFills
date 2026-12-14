@@ -5,11 +5,18 @@
     "dir": "dist/client",
     "entrypoints": {
       "default": {
-        "inline": true,
-        "entry": "splash.html"
+        "entry": "splash.html",
+        "height": "tall",
+        "styles": {
+          "backgroundColor": "#071A33FF",
+          "backgroundColorDark": "#071A33FF"
+        }
       },
-      "game": {
-        "entry": "game.html"
+      "chart": {
+        "entry": "chart.html"
+      },
+      "create": {
+        "entry": "create.html"
       }
     }
   },
@@ -20,26 +27,45 @@
   "menu": {
     "items": [
       {
-        "label": "Create a new post",
-        "description": "iceberg-chart",
-        "location": "subreddit",
-        "forUserType": "moderator",
-        "endpoint": "/internal/menu/post-create"
+        "label": "Create an iceberg",
+        "description": "Start a community-filled iceberg chart",
+        "location": ["subreddit", "post"],
+        "forUserType": "user",
+        "endpoint": "/internal/menu/create-iceberg"
       },
       {
-        "label": "Example form",
-        "description": "Show a simple form",
+        "label": "Post the IcebergFills welcome screen",
+        "description": "Make a new welcome post (you can pin it)",
         "location": "subreddit",
         "forUserType": "moderator",
-        "endpoint": "/internal/menu/example-form"
+        "endpoint": "/internal/menu/post-welcome"
       }
     ]
   },
-  "forms": {
-    "exampleForm": "/internal/form/example-submit"
-  },
   "triggers": {
-    "onAppInstall": "/internal/triggers/on-app-install"
+    "onAppInstall": "/internal/triggers/on-app-install",
+    "onCommentDelete": "/internal/triggers/on-comment-delete",
+    "onCommentUpdate": "/internal/triggers/on-comment-update",
+    "onPostDelete": "/internal/triggers/on-post-delete",
+    "onModAction": "/internal/triggers/on-mod-action"
+  },
+  "scheduler": {
+    "tasks": {
+      "advance-icebergs": {
+        "endpoint": "/internal/scheduler/advance",
+        "cron": "* * * * *"
+      }
+    }
+  },
+  "settings": {
+    "subreddit": {
+      "modsOnlyCreate": {
+        "type": "boolean",
+        "label": "Only moderators can start icebergs",
+        "helpText": "Turn on to stop regular members from starting new icebergs. Everyone can still comment answers.",
+        "defaultValue": false
+      }
+    }
   },
   "scripts": {
     "dev": "vite build --watch",
